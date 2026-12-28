@@ -1,0 +1,55 @@
+@model List<TeknikServisOtomasyonu.Models.Product>
+
+<h2>Müşteri Paneli</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<a class="btn btn-primary mb-3" asp-action="Create">Yeni Ürün Ekle</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Ürün</th>
+            <th>Seri No</th>
+            <th>Tip</th>
+            <th>Durum</th>
+            <th>İşlem</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.SerialNumber</td>
+                <td>@product.ProductType</td>
+                <td>@product.Status</td>
+                <td>
+                    @if (product.Status.Contains("Onarım bedeli"))
+                    {
+                        <form method="post" asp-action="KabulEt" style="display:inline;">
+                            <input type="hidden" name="productId" value="@product.ProductID" />
+                            <button type="submit" class="btn btn-success btn-sm">Kabul Et</button>
+                        </form>
+                        <form method="post" asp-action="Reddet" style="display:inline;">
+                            <input type="hidden" name="productId" value="@product.ProductID" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reddet</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

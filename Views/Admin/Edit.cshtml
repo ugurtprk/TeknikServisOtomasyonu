@@ -1,0 +1,17 @@
+@model TeknikServisOtomasyonu.Models.User
+@{ViewData["Title"]=Model.UserID==0?"Kullanıcı ekle":"Hesabı düzenle";}
+<form class="card p-4 fields" style="max-width:540px" asp-action="Save" method="post">
+<h3>@ViewData["Title"]</h3>
+<input type="hidden" name="id" value="@Model.UserID"/>
+<label>Ad soyad<input name="name" value="@Model.FullName" required minlength="2" maxlength="100" class="form-control"/></label>
+<label>E-posta<input name="email" value="@Model.Email" type="email" required maxlength="254" class="form-control"/></label>
+<label>Yetki<select name="role" class="form-select">
+@foreach(var role in TeknikServisOtomasyonu.Data.Accounts.Roles){
+<option value="@role.Key" selected="@(Model.Role==role.Key)">@role.Value</option>
+}
+</select></label>
+@if(Model.UserID==0){
+<label>Geçici parola<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" class="form-control"/>Boş bırakırsanız sistem oluşturur.</label>
+}else{<p>Güncelleme hesabın açık oturumlarını sonlandırır.</p>}
+<button class="btn btn-primary">Kaydet</button><a asp-action="Index" class="mt-2">Vazgeç</a>
+</form>

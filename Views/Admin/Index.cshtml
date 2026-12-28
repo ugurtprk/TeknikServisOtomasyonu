@@ -1,0 +1,39 @@
+@model List<TeknikServisOtomasyonu.Models.AccountRequest>
+@using TeknikServisOtomasyonu.Data
+@{ ViewData["Title"]="Admin Paneli"; }
+<h2>Admin Paneli</h2>
+@if(TempData["Message"] is string msg){<div class="alert alert-info">@msg</div>}
+<h4>Gelen başvurular (@Model.Count)</h4>
+<div class="table-responsive">
+<table class="table table-striped table-bordered align-middle">
+<thead class="table-dark"><tr><th>Ad soyad</th><th>E-posta</th><th>Mesaj</th><th>Tarih</th><th>İşlemler</th></tr></thead>
+<tbody>
+@foreach(var r in Model){
+<tr><td>@r.FullName</td><td>@r.Email</td><td class="text-break">@r.Message</td><td>@r.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+<td>
+<form class="d-inline" asp-action="Approve" asp-route-id="@r.Id" method="post"><button class="btn btn-success btn-sm">@(r.Approved?"Hesap oluştur":"Onayla")</button></form>
+<form class="d-inline" asp-action="Delete" asp-route-id="@r.Id" method="post" onsubmit="return confirm('Başvuru silinsin mi?')"><button class="btn btn-danger btn-sm">Sil</button></form>
+</td></tr>
+}
+@if(Model.Count==0){<tr><td colspan="5">Bekleyen başvuru yok.</td></tr>}
+</tbody></table></div>
+<div class="d-flex justify-content-between my-3"><h4>Kullanıcılar</h4><a asp-action="Edit" class="btn btn-primary">Kullanıcı ekle</a></div>
+<div class="table-responsive"><table class="table table-striped table-bordered align-middle">
+<thead class="table-dark"><tr><th>Ad soyad</th><th>E-posta</th><th>Yetki</th><th>Durum</th><th>İşlemler</th></tr></thead>
+<tbody>
+@foreach(TeknikServisOtomasyonu.Models.User u in ViewBag.Users){
+<tr><td>@u.FullName</td><td>@u.Email</td><td>@Accounts.Roles[u.Role]</td><td>@(u.Disabled?"Pasif":u.Temporary?"Geçici parola":"Aktif")</td>
+<td><a asp-action="Edit" asp-route-id="@u.UserID" class="btn btn-outline-primary btn-sm">Düzenle</a>
+@if(User.FindFirst("uid")?.Value!=u.UserID.ToString()){
+<form asp-action="Manage" asp-route-id="@u.UserID" class="d-inline" method="post">
+@if(!u.Disabled){<button name="operation" value="reset" onclick="return confirm('Eski parola ve kurtarma kodu geçersiz olacak. Devam edilsin mi?')" class="btn btn-warning btn-sm">Parola sıfırla</button>}
+<button name="operation" value="toggle" onclick="return confirm('Hesap durumu değiştirilsin mi?')" class="btn btn-outline-danger btn-sm">@(u.Disabled?"Etkinleştir":"Pasifleştir")</button>
+</form>}
+</td></tr>
+}
+</tbody></table></div>
+
+<details class="mt-4"><summary>Firma adı</summary>
+<form asp-action="Company" method="post" class="input-group my-3" style="max-width:520px">
+<input aria-label="Firma adı" class="form-control" name="company" value="@Ayar["Firma:Ad"]" maxlength="120" required/>
+<button class="btn btn-primary">Kaydet</button></form></details>

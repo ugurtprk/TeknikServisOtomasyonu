@@ -1,0 +1,118 @@
+@model List<TeknikServisOtomasyonu.Models.Product>
+@{
+    var parts = ViewBag.Parts as List<TeknikServisOtomasyonu.Models.Part>;
+}
+
+<h2>Depo Paneli</h2>
+<a href="#stok" class="btn btn-outline-primary my-2">Parça stoğu · @(parts?.Count ?? 0) çeşit · @(parts?.Sum(x => (long)x.StockQty) ?? 0) adet</a>
+
+@if (ViewBag.ShowMoreProducts == true)
+{
+    <div style="text-align:right;">
+        <a asp-action="AllProducts" class="btn btn-link">Bütün Ürünler</a>
+    </div>
+}
+else if (ViewBag.IsAllView == true)
+{
+    <div style="text-align:right;">
+        <a asp-action="Index" class="btn btn-link">Listeyi Küçült</a>
+    </div>
+}
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<h4>Ürün Durumu Güncelle</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Ürün</th>
+            <th>Seri No</th>
+            <th>Durum</th>
+            <th>Yeni Durum</th>
+            <th>Sil</th> @* yeni sütun *@
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.SerialNumber</td>
+                <td>@product.Status</td>
+                <td>
+                    <form method="post" asp-action="UpdateStatus" style="display:inline;">
+                        <input type="hidden" name="productId" value="@product.ProductID" />
+                        <select name="status" class="form-select form-select-sm">
+                            <option value="Ürün depoda.">Ürün depoda.</option>
+                            <option value="Ürün teknisyende.">Ürün teknisyende.</option>
+                            <option value="Ürün garanti kapsamında, üreticiye gönderiliyor.">Ürün garanti kapsamında, üreticiye gönderiliyor.</option>
+                            <option value="Ürün müşteriye teslim ediliyor, kargoda.">Ürün müşteriye teslim ediliyor, kargoda.</option>
+                            <option value="Ürün müşteriye teslim edildi.">Ürün müşteriye teslim edildi.</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm mt-2">Kaydet</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" asp-action="DeleteProduct" style="display:inline;">
+                        <input type="hidden" name="productId" value="@product.ProductID" />
+                        <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+                            ✖
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h4 id="stok" style="scroll-margin-top:80px">Parça stoğu</h4>
+@if (TempData["Error"] is string error) { <div class="alert alert-danger">@error</div> }
+@if (TempData["Stock"] is string info) { <div class="alert alert-success">@info</div> }
+<form asp-action="NewPart" method="post" class="row g-2 align-items-end p-3 mb-3 bg-light border rounded">
+<label class="col-md-4">Parça adı<input class="form-control" name="name" maxlength="100" required /></label>
+<label class="col-md-3">Birim fiyat (₺)<input class="form-control" inputmode="decimal" name="price" placeholder="125,50" required /></label>
+<label class="col-md-3">Başlangıç adedi<input class="form-control" type="number" min="0" name="stock" required /></label>
+<div class="col-md-2"><button class="btn btn-primary w-100">Parça Ekle</button></div>
+</form>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Parça</th>
+            <th>Birim fiyat</th><th>Stok</th>
+            <th>Ekle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (parts != null && parts.Any())
+        {
+            foreach (var part in parts)
+            {
+                <tr>
+                    <td>@part.PartName</td>
+                    <td>@part.Price.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("tr-TR")) ₺</td><td class="fw-bold">@part.StockQty adet</td>
+                    <td>
+                        <form method="post" asp-action="AddStock">
+                            <input type="hidden" name="partId" value="@part.PartID" />
+                            <input type="number" name="qty" min="1" value="1"
+                                   class="form-control form-control-sm"
+                                   style="width:80px; display:inline;" />
+                            <button type="submit" class="btn btn-success btn-sm">Ekle</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">Henüz parça yok. İlk parçayı yukarıdaki formdan ekleyin.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,28 @@
+@model List<TeknikServisOtomasyonu.Models.Product>
+<a href="javascript:history.back()" class="btn btn-outline-secondary mb-3">← Geri</a>
+
+<h2>Geçmiş İşlemler</h2>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Ürün</th>
+            <th>Seri No</th>
+            <th>Tip</th>
+            <th>Durum</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.SerialNumber</td>
+                <td>@product.ProductType</td>
+                <td>@product.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-link">← Aktif Ürünler</a>

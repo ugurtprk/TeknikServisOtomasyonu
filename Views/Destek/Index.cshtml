@@ -1,0 +1,86 @@
+@model List<TeknikServisOtomasyonu.Models.DestekTalebi>
+
+<h2 class="mb-4">📩 Destek Taleplerim</h2>
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+    </div>
+}
+
+<div class="mb-3">  
+    <a class="btn btn-success" asp-action="Yeni">
+        <i class="bi bi-plus-circle"></i> Yeni Talep Gönder
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">
+        Henüz bir destek talebiniz bulunmamaktadır.
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        @foreach (var t in Model)
+        {
+            <div class="col">
+                <div class="card shadow-sm h-100 position-relative">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="bi bi-chat-left-text"></i> @t.Baslik
+                        </h5>
+                        <p class="card-text">
+                            @(t.Mesaj.Length > 120
+                                                ? t.Mesaj.Substring(0, 120) + "..."
+                                                : t.Mesaj)
+                </p>
+                @if (t.Mesaj.Length > 120)
+                        {
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal-@t.Id">
+                                Devamını Gör
+                            </button>
+                        }
+
+                        <!-- SADECE Admin için silme butonu -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form asp-action="Sil" asp-route-id="@t.Id" method="post" onsubmit="return confirm('Talep silinsin mi?')"><button class="btn btn-sm btn-danger">Sil</button></form>
+                        }
+                    </div>
+                    <div class="card-footer text-muted d-flex justify-content-between small">
+                        <span><i class="bi bi-person-circle"></i> @t.KullaniciAdi</span>
+                        <span><i class="bi bi-clock"></i> @t.Tarih.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal -->
+            <div class="modal fade" id="modal-@t.Id" tabindex="-1" aria-labelledby="modalLabel-@t.Id" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="modalLabel-@t.Id">@t.Baslik</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                        </div>
+                        <div class="modal-body" style="white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;">
+                            @t.Mesaj
+                        </div>
+                        <div class="modal-footer">
+                            <small class="text-muted">
+                                <i class="bi bi-person-circle"></i> @t.KullaniciAdi |
+                                <i class="bi bi-clock"></i> @t.Tarih.ToString("dd.MM.yyyy HH:mm")
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

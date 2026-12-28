@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @Ayar["Firma:Ad"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TeknikServisOtomasyonu.styles.css" asp-append-version="true" />
+    <style>
+        .sidebar {
+            width: 200px;
+            position: fixed;
+            top: 50px;
+            left: 0;
+            height: 100%;
+            background-color: #F2F2F2;
+            padding-top: 26px;
+            border-right: 1px solid #ddd;
+            padding: 15px;
+        }
+
+            .sidebar a {
+                display: block;
+                padding: 10px;
+                color: #000;
+                text-decoration: none;
+            }
+
+                .sidebar a:hover {
+                    background-color: #ddd;
+                }
+
+        .content {
+            margin-left: 240px;
+            padding: 50px;
+            margin-top: 40px;
+            max-width: calc(100% - 290px);
+        }
+    .fields label{display:block;margin:14px 0;width:100%}
+.sidebar{overflow-y:auto;height:calc(100vh - 50px);padding-bottom:40px}
+.sidebar a{margin:3px 0;padding:8px}
+@@media(max-width:760px){.sidebar{position:static;width:100%;margin-top:60px;height:auto;padding:8px}.sidebar a{display:inline-block}.sidebar hr{display:none}.content{margin:50px 0 0;max-width:100%;padding:20px}}
+</style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-sm border-bottom box-shadow mb-3 fixed-top" style="background-color:#F2F2F2;">
+            <div class="container-fluid">
+                <a class="navbar-brand text-dark" href="/">@Ayar["Firma:Ad"]</a>
+            </div>
+        </nav>
+    </header>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated && !(ViewContext.RouteData.Values["controller"]?.ToString() == "Account" 
+    && ViewContext.RouteData.Values["action"]?.ToString() == "Login")) 
+
+    {
+        <div class="sidebar">
+            <hr class="hr-space" />
+
+            <strong class="brand-title">@Ayar["Firma:Ad"]</strong>
+
+            @if (!string.IsNullOrWhiteSpace(Ayar["Firma:Logo"])) {
+                <img src="/images/@(Ayar["Firma:Logo"])" alt="Logo" style="max-width:100%;max-height:80px" />
+            }
+
+            <hr class="hr-space" /> <hr class="hr-thin" /> <hr class="hr-thin" />
+
+            @if(User.IsInRole("Admin")){
+                <a href="/Admin">Admin</a>
+            }
+            @if(User.IsInRole("Admin")||User.IsInRole("Musteri")){<a href="/Musteri">Müşteri</a>}
+            @if(User.IsInRole("Admin")||User.IsInRole("Teknisyen")){<a href="/Teknisyen">Teknisyen</a>}
+            @if(User.IsInRole("Admin")||User.IsInRole("Depocu")){<a href="/Depo">Depo</a>}
+            <a href="/Destek">Destek</a><hr/>
+            <a href="/Account/Change">Parolam</a>
+            @if(User.IsInRole("Admin")){<a href="/Account/Key">Kurtarma kodu</a>}
+            <form asp-controller="Account" asp-action="Logout" method="post">
+        <button type="submit" class="btn btn-sm btn-danger w-100">Çıkış Yap</button> </form> </div>
+    }
+
+    <div class="content"> <main role="main" class="pb-3"> @RenderBody() </main> </div>
+
+    <footer class="border-top footer text-muted text-center" style="background-color:#F2F2F2; font-size:14px;">
+        <div class="container py-02">
+            <span>&copy; @DateTime.Now.Year Teknik Servis Otomasyonu - @Ayar["Firma:Ad"]</span>
+            <br />
+            <span>
+                @if (!string.IsNullOrWhiteSpace(Ayar["Firma:Telefon"])) {
+                    <a href="tel:@(Ayar["Firma:Telefon"])">@Ayar["Firma:Telefon"]</a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Ayar["Firma:Eposta"])) {
+                    <a href="mailto:@(Ayar["Firma:Eposta"])">@Ayar["Firma:Eposta"]</a>
+                }
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

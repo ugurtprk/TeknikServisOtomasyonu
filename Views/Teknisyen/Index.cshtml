@@ -1,0 +1,38 @@
+@model List<TeknikServisOtomasyonu.Models.Product>
+<h2>Teknisyen Paneli</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Ürün</th>
+            <th>Seri No</th>
+            <th>Tip</th>
+            <th>Durum</th>
+            <th>Detay</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.SerialNumber</td>
+                <td>@product.ProductType</td>
+                <td>@product.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@product.ProductID" class="btn btn-primary btn-sm">
+                        Detay
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Gecmis_Islem" class="btn btn-link">Geçmiş İşlemler</a>
+@if(ViewBag.ShowMoreProducts==true){<a asp-action="AllProducts">Tüm ürünler</a>}

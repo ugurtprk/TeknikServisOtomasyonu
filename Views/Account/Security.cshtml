@@ -1,0 +1,33 @@
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    ViewData["Title"] = action switch { "Setup"=>"İlk kurulum", "Change"=>"Parolam", "Recover"=>"Yönetici parolasını sıfırla", _=>"Kurtarma kodu" };
+}
+<div class="card shadow-sm p-4 mx-auto" style="max-width:520px">
+<h3>@ViewData["Title"]</h3>
+@if(ViewBag.Error!=null){<div class="alert alert-danger">@ViewBag.Error</div>}
+<form asp-action="@action" method="post" class="fields">
+@if(action=="Setup"){
+<p>İlk yönetici hesabınızı oluşturun. Bir sonraki adımda kurtarma kodunuzu saklayın.</p>
+<label>Firma adı<input name="company" class="form-control" required maxlength="120"/></label>
+<label>Yönetici adı soyadı<input name="name" class="form-control" required minlength="2" maxlength="100"/></label>
+}
+@if(action=="Setup"||action=="Recover"){
+<label>E-posta<input name="email" type="email" class="form-control" required maxlength="254"/></label>
+}
+@if(action=="Recover"){
+<label>Kurtarma kodu<input name="code" type="password" autocomplete="off" required class="form-control"/></label>
+}
+@if(action=="Key"){
+<p>Yeni kod oluşturduğunuzda önceki kod geçersiz olur. Kodunuzu yalnızca sizde kalacak şekilde saklayın.</p>
+}
+@if(action=="Change"||action=="Key"){
+<label>Mevcut veya geçici parola<input type="password" name="current" required class="form-control" autocomplete="current-password"/></label>
+}
+@if(action!="Key"){
+<label>Yeni parola (en az 10 karakter)<input type="password" name="password" minlength="10" maxlength="128" required class="form-control" autocomplete="new-password"/></label>
+<label>Parolayı tekrarla<input type="password" name="repeat" minlength="10" maxlength="128" required class="form-control" autocomplete="new-password"/></label>
+}
+<button class="btn btn-primary w-100">@(action=="Key"?"Yeni kod oluştur":"Kaydet")</button>
+</form>
+@if(action!="Setup"){<a class="mt-3" href="/">Geri dön</a>}
+</div>

@@ -1,0 +1,62 @@
+@model TeknikServisOtomasyonu.Models.Product
+<a href="javascript:history.back()" class="btn btn-outline-secondary mb-3">← Geri</a>
+
+@{
+    var parts = ViewBag.Parts as List<TeknikServisOtomasyonu.Models.Part>;
+}
+
+<h2>Ürün Detayı</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.ProductName</h4>
+        <p><strong>Seri No:</strong> @Model.SerialNumber</p>
+        <p><strong>Tip:</strong> @Model.ProductType</p>
+        <p><strong>Durum:</strong> @Model.Status</p>
+    </div>
+</div>
+
+<hr />
+
+@if(TempData["Message"] is string msg){<div class="alert alert-info">@msg</div>}
+@if(Model.Status.Contains("teknisyende")){
+<h4>Teklif Oluştur</h4>
+<form method="post" asp-action="TeklifOlustur">
+    <input type="hidden" name="productId" value="@Model.ProductID" />
+
+    @if (parts != null)
+    {
+        foreach (var part in parts)
+        {
+            <div>
+                <input type="checkbox" name="selectedParts" value="@part.PartID" />
+                @part.PartName (Stok: @part.StockQty) - @part.Price ₺
+            </div>
+        }
+    }
+
+    <button type="submit" class="btn btn-warning mt-2">Teklif Oluştur</button>
+</form>
+
+<hr />
+
+}
+@if(Model.Status.Contains("Müşteri kabul etti")){
+<h4>Ürünü Tamir Et</h4>
+<form method="post" asp-action="TamirEt">
+    <input type="hidden" name="productId" value="@Model.ProductID" />
+
+    @if (parts != null)
+    {
+        foreach (var part in parts)
+        {
+            <div>
+                <input type="checkbox" name="selectedParts" value="@part.PartID" />
+                @part.PartName
+            </div>
+        }
+    }
+
+    <button type="submit" class="btn btn-success mt-2">Tamir Et</button>
+</form>
+}

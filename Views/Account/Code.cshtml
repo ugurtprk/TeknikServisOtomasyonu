@@ -1,0 +1,12 @@
+@{
+    bool temporary=ViewBag.Temp==true;
+    ViewData["Title"]=temporary?"Geçici parola":"Yönetici kurtarma kodu";
+}
+<div class="card p-4 shadow-sm mx-auto" style="max-width:560px">
+<h3>@ViewData["Title"]</h3>
+<p>@ViewBag.Email</p>
+<p>@(temporary?"Bu parolayı kullanıcıya güvenli bir yoldan iletin. İlk girişte değiştirmesi gerekecek.":"Kodu şimdi güvenli bir yere kaydedin. Yönetici parolanızı unutursanız bu koda ihtiyacınız olacak.")</p>
+<code id="secret" class="border p-3 text-break fs-5 user-select-all">@ViewBag.Secret</code>
+<p class="my-3">Bu bilgi tekrar gösterilmez.</p>
+<a href="/" class="btn btn-primary">Kaydettim, devam et</a>
+</div>

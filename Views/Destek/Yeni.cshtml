@@ -1,0 +1,38 @@
+@model TeknikServisOtomasyonu.Models.DestekTalebi
+@{
+
+}
+<a href="javascript:history.back()" class="btn btn-outline-secondary mb-3">← Geri</a>
+
+<div class="container mt-4">
+    <h2 class="mb-3">Yeni Destek Talebi</h2>
+    <h6 class="mb-3">👋 Karşılaştığınız sorunlarda destek almak veya önerilerinizi iletmek için bize yeni talep gönderebilirsiniz.</h6>
+
+    <form asp-action="Yeni" asp-controller="Destek" method="post" class="card shadow-sm p-4">
+       
+        @Html.AntiForgeryToken()
+
+        <div class="form-group mb-3">
+            <label for="Baslik" class="form-label">Başlık</label>
+            <input asp-for="Baslik" class="form-control" required minlength="1" />
+
+            <span asp-validation-for="Baslik" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Mesaj" class="form-label"></label>
+            <textarea asp-for="Mesaj" rows="5" class="form-control"></textarea>
+            <span asp-validation-for="Mesaj" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success">Gönder</button>
+        
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+}

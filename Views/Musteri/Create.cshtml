@@ -1,0 +1,26 @@
+@model TeknikServisOtomasyonu.Models.Product
+<a href="javascript:history.back()" class="btn btn-outline-secondary mb-3">← Geri</a>
+@{
+    ViewData["Title"] = "Yeni Ürün Kaydı";
+}
+<h2>Yeni Ürün Kaydı</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Ürün Adı</label>
+        <input asp-for="ProductName" class="form-control" required />
+        <span asp-validation-for="ProductName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Seri Numarası (9 karakter)</label>
+        <input asp-for="SerialNumber" class="form-control" minlength="9" maxlength="9" required />
+        <span asp-validation-for="SerialNumber" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Kaydet</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
