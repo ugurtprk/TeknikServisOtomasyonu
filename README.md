@@ -26,7 +26,7 @@ stok yönetimi ve teslimat süreçlerinin tek bir sistem
 
 | Belge | Açıklama |
 |---|---|
-| [README](./_README_/_README_.md) | Proje dosyalarının ve klasörlerinin açıklamaları |
+| [README](./_README_/README.md) | Proje dosyalarının ve klasörlerinin açıklamaları |
 | [Proje](./_README_/Proje.md) | Projenin özellikleri ve çalışma mantığı |
 | [Kurulum](./_README_/Kurulum.md) | Adım adım kurulum rehberi |
 | [Ayarlar](./_README_/Ayarlar.md) | Kişiselleştirme ve yapılandırma ayarları |
