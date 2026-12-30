@@ -1,7 +1,9 @@
 # Teknik Servis Otomasyonu
 ## Kullanım ve Lisans Koşulları (TR)
 
-**Copyright (c) 2026 Uğur Toprak**
+© 2026 Uğur Toprak
+
+GitHub: https://github.com/ugurtprk
 
 ## 1. Kullanım İzinleri
 
